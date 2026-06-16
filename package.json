@@ -1,0 +1,30 @@
+{
+  "name": "ultrafast-webapp",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A template for building webapps with the fastest load times in the world: Astro 5 + Preact islands on the Cloudflare edge.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev dist --port 4321",
+    "deploy": "astro build && wrangler pages deploy dist",
+    "lighthouse": "lhci autorun",
+    "check": "astro check",
+    "clean": "rm -rf dist .astro .wrangler .lighthouseci",
+    "clean:all": "rm -rf dist .astro .wrangler .lighthouseci node_modules bun.lock"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.10",
+    "@astrojs/preact": "^4.1.0",
+    "@preact/signals": "^2.0.4",
+    "astro": "^5.13.0",
+    "preact": "^10.27.0"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.15.1",
+    "@tailwindcss/vite": "^4.1.13",
+    "sharp": "^0.34.4",
+    "tailwindcss": "^4.1.13",
+    "wrangler": "^4.42.0"
+  }
+}

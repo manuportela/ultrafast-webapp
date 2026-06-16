@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Counter from "../components/Counter.tsx";
+
+const features = [
+  ["0 KB JS baseline", "Pages are HTML + CSS. JavaScript only ships where you place an island."],
+  ["Edge-rendered", "Static prerender served from the Cloudflare CDN — lowest global TTFB."],
+  ["Instant navigation", "Viewport prefetch + Speculation Rules prerender the next page before the click."],
+  ["No layout shift", "Inlined critical CSS, metric-matched fonts, reserved space → CLS ≈ 0."],
+];
+---
+
+<Base title="Ultrafast Webapp Template">
+  <main class="mx-auto max-w-3xl px-6 py-24">
+    <p class="mb-3 text-sm font-medium uppercase tracking-widest text-[var(--accent)]">
+      Astro 5 · Preact islands · Cloudflare edge
+    </p>
+    <h1 class="text-balance text-5xl font-bold leading-tight sm:text-6xl">
+      The fastest way to ship a webapp.
+    </h1>
+    <p class="mt-6 max-w-xl text-lg text-white/70">
+      A template engineered for the best load times in the world. Zero JavaScript by
+      default; interactivity is opt-in, per-component, and hydrated lazily.
+    </p>
+
+    <section class="mt-12">
+      <p class="mb-3 text-sm text-white/50">
+        ↓ The button below is the page's only JavaScript — a Preact island hydrated
+        with <code class="text-[var(--accent)]">client:visible</code>.
+      </p>
+      <Counter client:visible start={0} />
+    </section>
+
+    <ul class="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
+      {
+        features.map(([title, body]) => (
+          <li class="bg-[var(--bg)] p-6">
+            <h2 class="font-semibold">{title}</h2>
+            <p class="mt-1 text-sm text-white/60">{body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <footer class="mt-16 text-sm text-white/65">
+      Edit <code>src/pages/index.astro</code> to start building. See
+      <a class="underline hover:text-white" href="https://docs.astro.build">the Astro docs</a>.
+    </footer>
+  </main>
+</Base>

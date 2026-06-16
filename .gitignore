@@ -1,0 +1,22 @@
+# build output
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars
+
+# lighthouse
+.lighthouseci/
+
+# env & logs
+.env
+.env.*
+*.log
+.DS_Store
+
+# claude_sessions (local notes, never tracked)
+claude_sessions/

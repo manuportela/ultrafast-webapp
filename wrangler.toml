@@ -1,0 +1,7 @@
+name = "ultrafast-webapp"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# `bun run deploy` builds with the Cloudflare adapter then publishes the edge worker.
+# For a pure-static deploy you can instead use Cloudflare Pages pointed at `dist/`.

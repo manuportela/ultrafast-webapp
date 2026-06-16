@@ -1,0 +1,76 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path to the OG image, relative to /public. */
+  image?: string;
+}
+
+const {
+  title,
+  description = "An ultrafast webapp template — zero-JS baseline, edge-rendered, instant navigation.",
+  image = "/og.png",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0e14" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    {/*
+      DEFAULT: a system font stack (see global.css) — zero font bytes, fastest text paint,
+      no layout shift. This is the fastest option and needs no <link> here.
+
+      TO USE A BRAND FONT instead, self-host a subset woff2 (never a third-party Google
+      Fonts request — that round-trip is a common LCP regression):
+        1. Put the file at /public/fonts/<name>.woff2
+        2. Preload it:   <link rel="preload" href="/fonts/<name>.woff2" as="font"
+                               type="font/woff2" crossorigin />
+        3. Declare it with @font-face { font-display: swap } and set --font-sans in global.css.
+        4. Match fallback metrics (size-adjust / ascent-override) to keep CLS at 0.
+    */}
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    {/* Open Graph / Twitter */}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {/*
+      Speculation Rules API: the browser prerenders same-origin pages the user is
+      moderately likely to visit, in the background, so the next navigation is instant.
+      Progressive enhancement — ignored by browsers that don't support it.
+    */}
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": { "href_matches": "/*" },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+
+    {/* Soft, no-reload navigation between pages. */}
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

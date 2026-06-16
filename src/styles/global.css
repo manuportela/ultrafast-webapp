@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/*
+ * Minimal base layer. Tailwind v4 tree-shakes to only the utilities you actually use,
+ * so the shipped CSS stays tiny. Keep global rules here intentionally small — most
+ * styling should be utility classes co-located with markup.
+ */
+
+:root {
+  /* System font stack = zero font bytes downloaded = fastest possible text paint,
+     no FOUT/FOIT, no layout shift. To use a brand font, see the note in Base.astro. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bg: #0b0e14;
+  --fg: #e6e9ef;
+  --accent: #6ee7ff;
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  /* Prevent layout shift from scrollbar appearing/disappearing across pages. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  /* Reserve a stable minimum so streamed content never causes CLS. */
+  min-height: 100svh;
+}
+
+/* Respect users who prefer no motion — also avoids needless main-thread work. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
